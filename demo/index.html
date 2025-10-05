@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Override Network Demo</title>
+  </head>
+  <body>
+    <h1>Override Network Demo</h1>
+    <p>
+      This page triggers fetch, XHR, and loads assets to exercise overrides.
+    </p>
+
+    <script>
+      // Simple endpoints for demo; replace with your own if needed
+      async function runFetch(){
+        const url = 'https://httpbin.org/anything/fetch-demo';
+        const res = await fetch(url);
+        const txt = await res.text();
+        console.log('fetch result length', txt.length);
+      }
+      function runXHR(){
+        const url = 'https://httpbin.org/anything/xhr-demo';
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', url, true);
+        xhr.onload = () => console.log('xhr status', xhr.status);
+        xhr.send();
+      }
+      function loadScript(){
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/uuid@9.0.1/dist/umd/uuidv4.min.js';
+        document.body.appendChild(s);
+      }
+    </script>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button onclick="runFetch()">Run fetch</button>
+      <button onclick="runXHR()">Run XHR</button>
+      <button onclick="loadScript()">Load script asset</button>
+    </div>
+
+    <script src="../dist/overide_network.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs (keep dist files as they are the deliverables)
+# Uncomment below if you don't want to commit dist files:
+# dist/
+
+# Development files
+.vscode/
+.history/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.temp

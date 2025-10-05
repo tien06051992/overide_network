@@ -1,0 +1,26 @@
+{
+  "name": "overide_network",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Override network requests and static assets in-page via bookmarklet UI",
+  "main": "dist/overide_network.js",
+  "scripts": {
+    "build": "webpack --config webpack.config.js --mode=development",
+    "build:min": "webpack --config webpack.config.js --mode=production",
+    "build:bookmarklet": "node scripts/make-bookmarklet.js dist/overide_network.min.js > dist/overide_network_bookmarklet.min.js",
+    "build:all": "npm run build && npm run build:min && npm run build:bookmarklet"
+  },
+  "devDependencies": {
+    "terser-webpack-plugin": "^5.3.10",
+    "webpack": "^5.95.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "keywords": [
+    "bookmarklet",
+    "override",
+    "network",
+    "fetch",
+    "xhr",
+    "dom"
+  ]
+}
